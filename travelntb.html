@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WISATA NUSA TENGGARA BARAT</title>
+<style>
+:root { --pink: #E7A1C3; --muted:#f6f0f3; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Poppins, Arial, sans-serif;
+  background: #FFF5FA;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.header-title {
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--pink);
+}
+nav {
+  background: var(--pink);
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+nav .nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  justify-content: space-between;
+}
+.nav-left { display: flex; align-items: center; gap: 16px; }
+.nav-left a, .nav-right a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.nav-right { display:flex; align-items:center; gap:12px; }
+.nav-right .badge { background:#fff; color:var(--pink); padding:4px 8px; border-radius:999px; font-weight:800; }
+
+.nav-left .dropdown { position: relative; }
+.dropdown-toggle { display: inline-block; cursor: pointer; user-select: none; }
+.dropdown-menu {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  background: #fff;
+  color: #444;
+  border-radius: 8px;
+  min-width: 140px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  display: none;
+  overflow: hidden;
+  z-index: 1100;
+}
+.dropdown-menu a {
+  display: block;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: #444;
+  font-weight: 600;
+}
+.dropdown-menu a:hover { background: #FFECEC; }
+.dropdown.open .dropdown-menu { display: block; }
+
+.container {
+  max-width: 1100px;
+  margin: 26px auto;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+  text-align: center;
+  padding-bottom: 14px;
+  position: relative;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+.card h3 {
+  margin: 12px 12px 6px;
+  font-size: 18px;
+}
+.card .btns {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.btn {
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:active { transform: translateY(1px); }
+
+.fav-btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: rgba(255,255,255,0.95);
+  border: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.fav-btn[aria-pressed="true"] { background: #fff1f6; color: var(--pink); }
+.card.favorited { box-shadow: 0 12px 30px rgba(230,120,170,0.12); border: 2px solid rgba(231,161,195,0.28); }
+
+#fav-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1200;
+}
+#fav-float button { background: var(--pink); color:#fff; border:none; padding:12px 14px; border-radius:999px; font-size:18px; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,0.12); }
+#favorites-popup { display:none; position:fixed; right:18px; bottom:74px; width:320px; max-height:60vh; overflow:auto; background:#fff; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.12); padding:12px; z-index:1300; }
+#favorites-popup h4{ margin:0 0 8px; color:var(--pink); }
+.fav-list { list-style:none; padding:0; margin:0; }
+.fav-item { display:flex; gap:8px; align-items:center; padding:8px; border-radius:8px; background:var(--muted); margin-bottom:8px; }
+.fav-item img{ width:56px; height:42px; object-fit:cover; border-radius:6px; }
+.fav-item .meta{ font-size:14px; }
+.fav-item .meta small{ display:block; color:#666; }
+.fav-empty{ text-align:center; color:#777; padding:12px 6px; }
+
+.popup-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.36);
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 18px;
+}
+
+.popup-box {
+  background: #FFD6E7;
+  width: 100%;
+  max-width: 420px;
+  max-height: 75vh;
+  border-radius: 14px;
+  padding: 18px;
+  position: relative;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.popup-box img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 12px;
+}
+.popup-box h2 { margin: 4px 0 8px; }
+.popup-box p { margin: 0 0 10px; line-height: 1.45; color: #3a3a3a; }
+
+.close-btn {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #444;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+#kontak-page {
+  display: none;
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  text-align: center;
+}
+#kontak-page h2 { margin-top: 4px; }
+.contact-link { color: var(--pink); font-weight: 800; text-decoration: none; }
+
+#feedback-section {
+  max-width: 1100px;
+  margin: 30px auto 80px;
+  padding: 18px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+}
+#feedback-section h3 { margin-top:0; }
+.feedback-grid { display:grid; grid-template-columns: 1fr 360px; gap:16px; align-items:start; }
+.feedback-form { display:flex; gap:10px; flex-direction:column; }
+.feedback-form input, .feedback-form textarea, .feedback-form button { font-family:inherit; }
+.feedback-form input, .feedback-form textarea { padding:10px; border-radius:10px; border:1px solid #eee; }
+.feedback-form textarea{ min-height:120px; resize:vertical; }
+.feedback-list { display:flex; flex-direction:column; gap:10px; }
+.feedback-card { padding:12px; border-radius:10px; background:var(--muted); display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.feedback-meta { font-size:13px; color:#555; }
+.feedback-actions button{ background:transparent; border:1px solid #ffdbea; padding:6px 8px; border-radius:8px; }
+
+@media (max-width: 860px){ .feedback-grid{ grid-template-columns: 1fr; } .fav-item img{display:none;} }
+@media (max-width: 520px) {
+  .header-title { font-size: 20px; padding: 18px 12px; }
+  nav .nav-inner { gap: 12px; }
+  .dropdown-menu { left: -6px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-title">WISATA NUSA TENGGARA BARAT</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a onclick="showAll()">Home</a>
+      <div class="dropdown" id="kategoriDropdown">
+        <a class="dropdown-toggle" id="dropdownToggle" aria-haspopup="true" aria-expanded="false">Kategori ▾</a>
+        <div class="dropdown-menu" role="menu" aria-label="Kategori menu">
+          <a role="menuitem" onclick="filterKategori('budaya')">Budaya</a>
+          <a role="menuitem" onclick="filterKategori('alam')">Alam</a>
+        </div>
+      </div>
+      <a onclick="showKontakPage()">Kontak</a>
+      <a onclick="scrollToFeedback()">Kritik & Saran</a>
+    </div>
+    <div class="nav-right">
+      <div class="badge" id="fav-count">♥ 0</div>
+    </div>
+  </div>
+</nav>
+
+<div id="home" class="container">
+  <div class="card" data-kategori="alam" data-id="p1">
+    <button class="fav-btn" aria-pressed="false" onclick="toggleFavorite('p1', this)">♡</button>
+    <img src="pantai pink1.jpeg" alt="Pantai Pink">
+    <h3>Pantai Pink</h3>
+    <div class="btns">
+      <button class="btn" onclick="openDetail('detail-pantai')">Detail</button>
+      <button class="btn" onclick="openKontakPopup('kontak-pantai')">Kontak</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="alam" data-id="p2">
+    <button class="fav-btn" aria-pressed="false" onclick="toggleFavorite('p2', this)">♡</button>
+    <img src="pura1.jpg" alt="Pura Agung Narmada">
+    <h3>Pura Agung Narmada</h3>
+    <div class="btns">
+      <button class="btn" onclick="openDetail('detail-gili')">Detail</button>
+      <button class="btn" onclick="openKontakPopup('kontak-gili')">Kontak</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="alam" data-id="p3">
+    <button class="fav-btn" aria-pressed="false" onclick="toggleFavorite('p3', this)">♡</button>
+    <img src="rinjani1.jpeg" alt="Gunung Rinjani">
+    <h3>Gunung Rinjani</h3>
+    <div class="btns">
+      <button class="btn" onclick="openDetail('detail-rinjani')">Detail</button>
+      <button class="btn" onclick="openKontakPopup('kontak-rinjani')">Kontak</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="alam" data-id="p4">
+    <button class="fav-btn" aria-pressed="false" onclick="toggleFavorite('p4', this)">♡</button>
+    <img src="wisata danau1.jpg" alt="Danau Segara Anak">
+    <h3>Danau Segara Anak</h3>
+    <div class="btns">
+      <button class="btn" onclick="openDetail('detail-danau')">Detail</button>
+      <button class="btn" onclick="openKontakPopup('kontak-danau')">Kontak</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="budaya" data-id="p5">
+    <button class="fav-btn" aria-pressed="false" onclick="toggleFavorite('p5', this)">♡</button>
+    <img src="desa1.jpeg" alt="Desa Sade">
+    <h3>Desa Sade</h3>
+    <div class="btns">
+      <button class="btn" onclick="openDetail('detail-sade')">Detail</button>
+      <button class="btn" onclick="openKontakPopup('kontak-sade')">Kontak</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="budaya" data-id="p6">
+    <button class="fav-btn" aria-pressed="false" onclick="toggleFavorite('p6', this)">♡</button>
+    <img src="ende1.jpeg" alt="Desa Ende">
+    <h3>Desa Ende</h3>
+    <div class="btns">
+      <button class="btn" onclick="openDetail('detail-ende')">Detail</button>
+      <button class="btn" onclick="openKontakPopup('kontak-ende')">Kontak</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="budaya" data-id="p7">
+    <button class="fav-btn" aria-pressed="false" onclick="toggleFavorite('p7', this)">♡</button>
+    <img src="bayan1.jpeg" alt="Kampung Adat Bayan">
+    <h3>Kampung Adat Bayan</h3>
+    <div class="btns">
+      <button class="btn" onclick="openDetail('detail-bayan')">Detail</button>
+      <button class="btn" onclick="openKontakPopup('kontak-bayan')">Kontak</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="budaya" data-id="p8">
+    <button class="fav-btn" aria-pressed="false" onclick="toggleFavorite('p8', this)">♡</button>
+    <img src="museum1.png" alt="Museum Negeri NTB">
+    <h3>Museum Negeri NTB</h3>
+    <div class="btns">
+      <button class="btn" onclick="openDetail('detail-museum')">Detail</button>
+      <button class="btn" onclick="openKontakPopup('kontak-museum')">Kontak</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup-bg" id="detail-pantai">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('detail-pantai')">×</button>
+    <img src="pantai pink2.jpeg" alt="Pantai Pink">
+    <h2>Pantai Pink</h2>
+    <p>Pantai dengan pasir yang tampak bergradasi pink, tempat yang cocok untuk foto aesthetic, santai, dan menikmati sunset. Akses lokal tersedia dan area sekitar menawarkan spot foto yang indah.</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="detail-gili">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('detail-gili')">×</button>
+    <img src="pura2.jpg" alt="Pura Agung Narmada">
+    <h2>Pura Agung Narmada</h2>
+    <p>Pura bersejarah yang menyimpan kekayaan budaya Lombok, dengan arsitektur kuno, kolam suci, dan upacara tradisional yang sering diadakan untuk umum.</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="detail-rinjani">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('detail-rinjani')">×</button>
+    <img src="rinjani2.jpeg" alt="Gunung Rinjani">
+    <h2>Gunung Rinjani</h2>
+    <p>Gunung berapi kedua tertinggi di Indonesia, populer untuk trekking dan camping. Perlu persiapan fisik, pemandu lokal, dan izin sebelum mendaki.</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="detail-danau">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('detail-danau')">×</button>
+    <img src="wisata danau2.jpg" alt="Danau Segara Anak">
+    <h2>Danau Segara Anak</h2>
+    <p>Danau kawah indah di dalam kaldera Rinjani. Menyajikan pemandangan yang tenang dan cocok untuk berkemah serta memancing.</p>
+  </div>
+</div>
+
+
+<div class="popup-bg" id="detail-sade">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('detail-sade')">×</button>
+    <img src="desa2.jpeg" alt="Desa Sade">
+    <h2>Desa Sade</h2>
+    <p>Desa suku Sasak tradisional yang mempertahankan kerajinan tenun ikat, rumah adat, dan budaya lokal. Cocok untuk belajar budaya dan membeli kerajinan.</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="detail-ende">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('detail-ende')">×</button>
+    <img src="ende2.jpeg" alt="Desa Ende">
+    <h2>Desa Ende</h2>
+    <p>Desa tradisional dengan pemandangan pedesaan yang tenang, kegiatan budaya, dan interaksi dengan komunitas lokal.</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="detail-bayan">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('detail-bayan')">×</button>
+    <img src="bayan2.jpeg" alt="Kampung Adat Bayan">
+    <h2>Kampung Adat Bayan</h2>
+    <p>Kampung adat dengan bangunan tradisional, upacara adat, dan pelestarian sejarah Islam tertua di Lombok. Panduan lokal sering tersedia untuk tur.</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="detail-museum">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('detail-museum')">×</button>
+    <img src="museum2.jpeg" alt="Museum Negeri NTB">
+    <h2>Museum Negeri NTB</h2>
+    <p>Museum yang menampilkan sejarah, budaya, dan artefak lokal Nusa Tenggara Barat. Tempat bagus untuk edukasi dan wisata keluarga.</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="kontak-pantai">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('kontak-pantai')">×</button>
+    <h2>Kontak Pantai Pink</h2>
+    <p><strong>Telepon:</strong> 0812-1111-2222</p>
+    <p><strong>Instagram:</strong> <a href="https://instagram.com/ayumibilqiss" target="_blank" class="contact-link">@pantai_pink</a></p>
+    <p><strong>Alamat:</strong> Pantai Senggigi, Lombok Barat</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="kontak-gili">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('kontak-gili')">×</button>
+    <h2>Kontak Pura Agung Narmada</h2>
+    <p><strong>Telepon:</strong> 0812-3456-7890</p>
+    <p><strong>Instagram:</strong> <a href="#" class="contact-link">@puraagungnarmada</a></p>
+    <p><strong>Alamat:</strong> Lembar / Mataram area</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="kontak-rinjani">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('kontak-rinjani')">×</button>
+    <h2>Kontak Gunung Rinjani</h2>
+    <p><strong>Pemandu Lokal:</strong> +62 821-0000-0000 (contoh)</p>
+    <p><strong>Info & Izin:</strong> Hubungi pos pendakian setempat sebelum berangkat.</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="kontak-danau">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('kontak-danau')">×</button>
+    <h2>Kontak Danau Segara Anak</h2>
+    <p><strong>Telepon:</strong> 0821-2222-3333</p>
+    <p><strong>Operator Trek:</strong> layanan guide lokal di Sembalun / Senaru</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="kontak-sade">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('kontak-sade')">×</button>
+    <h2>Kontak Desa Sade</h2>
+    <p><strong>Telepon:</strong> 0813-3333-4444</p>
+    <p><strong>Instagram:</strong> <a href="#" class="contact-link">@desasade</a></p>
+  </div>
+</div>
+
+<div class="popup-bg" id="kontak-ende">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('kontak-ende')">×</button>
+    <h2>Kontak Desa Ende</h2>
+    <p><strong>Telepon:</strong> 0814-5555-6666</p>
+    <p><strong>Info:</strong> Kontak dinas pariwisata setempat untuk acara dan kunjungan kelompok.</p>
+  </div>
+</div>
+
+<div class="popup-bg" id="kontak-bayan">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('kontak-bayan')">×</button>
+    <h2>Kontak Kampung Adat Bayan</h2>
+    <p><strong>Telepon:</strong> 0815-6666-7777</p>
+    <p><strong>Instagram:</strong> <a href="#" class="contact-link">@kampungbayan</a></p>
+  </div>
+</div>
+
+<div class="popup-bg" id="kontak-museum">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    <button class="close-btn" onclick="closePopup('kontak-museum')">×</button>
+    <h2>Kontak Museum Negeri NTB</h2>
+    <p><strong>Telepon:</strong> 0877-8830-5088</p>
+    <p><strong>Instagram:</strong> <a href="https://instagram.com/ayumibilqiss" target="_blank" class="contact-link">@ayumibilqiss</a></p>
+    <p><strong>Alamat:</strong> Mataram, NTB</p>
+  </div>
+</div>
+
+<div id="kontak-page">
+  <h2>Kontak</h2>
+  <p>Telepon: <strong>0877-8830-5088</strong></p>
+  <p>Instagram: <a class="contact-link" href="https://instagram.com/ayumibilqiss" target="_blank">@ayumibilqiss</a></p>
+</div>
+
+<div id="fav-float">
+  <button aria-label="Buka favorit" id="open-fav" onclick="toggleFavPopup()">♥</button>
+</div>
+<div id="favorites-popup" role="dialog" aria-modal="false">
+  <h4>Favoritmu</h4>
+  <ul class="fav-list" id="fav-list"></ul>
+  <div style="text-align:right"><button class="btn" onclick="closeFavPopup()">Tutup</button></div>
+</div>
+
+<section id="feedback-section">
+  <h3>Kritik & Saran</h3>
+  <div class="feedback-grid">
+    <div>
+      <form id="feedback-form" class="feedback-form" onsubmit="addFeedback(event)">
+        <input type="text" id="fb-name" placeholder="Nama (opsional)" />
+        <input type="text" id="fb-place" placeholder="Wisata (opsional)" />
+        <textarea id="fb-message" placeholder="Kritik atau saran..." rows="4" required></textarea>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" type="submit">Kirim</button>
+          <button type="button" class="btn" onclick="clearFeedbackForm()" style="background:#fff;color:var(--pink);border:1px solid #ffd6e7">Bersihkan</button>
+        </div>
+        <p style="font-size:13px;color:#666;margin-top:8px"></p>
+      </form>
+    </div>
+    <div>
+      <div style="font-weight:700;margin-bottom:8px;color:#444">Daftar Masukan</div>
+      <div class="feedback-list" id="feedback-list"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+function closeAllOverlays(){
+  document.querySelectorAll('.popup-bg').forEach(p=>p.style.display='none');
+  document.getElementById('favorites-popup').style.display='none';
+  const dropdown = document.getElementById('kategoriDropdown');
+  const toggle = document.getElementById('dropdownToggle');
+  if (dropdown.classList.contains('open')) { dropdown.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+}
+
+function openDetail(id) { closeAllOverlays(); const el = document.getElementById(id); if(el) el.style.display = "flex"; }
+function openKontakPopup(id) { closeAllOverlays(); const el = document.getElementById(id); if(el) el.style.display = "flex"; }
+function closePopup(id) { const el = document.getElementById(id); if(el) el.style.display = "none"; }
+function showAll() {
+  closeAllOverlays();
+  document.getElementById('home').style.display = 'grid';
+  document.getElementById('kontak-page').style.display = 'none';
+  let cards = document.querySelectorAll('.card');
+  cards.forEach(c => c.style.display = 'block');
+}
+function showKontakPage() {
+  closeAllOverlays();
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('kontak-page').style.display = 'block';
+}
+function filterKategori(kat) {
+  closeAllOverlays();
+  showAll();
+  let lower = kat.toLowerCase();
+  let cards = document.querySelectorAll('.card');
+  cards.forEach(c => {
+    let k = c.getAttribute('data-kategori');
+    if (k && k.toLowerCase() === lower) c.style.display = 'block';
+    else c.style.display = 'none';
+  });
+}
+
+function getFavorites() { try { return JSON.parse(localStorage.getItem('favorites')||'[]'); } catch(e){ return []; } }
+function setFavorites(arr){ localStorage.setItem('favorites', JSON.stringify(arr)); }
+function updateFavCount(){ document.getElementById('fav-count').textContent = '♥ ' + getFavorites().length; }
+function markFavoritesOnLoad(){
+  const favs = getFavorites();
+  document.querySelectorAll('.card').forEach(card => {
+    const id = card.dataset.id;
+    const btn = card.querySelector('.fav-btn');
+    if (favs.includes(id)) { card.classList.add('favorited'); btn.setAttribute('aria-pressed','true'); btn.textContent = '♥'; }
+    else { card.classList.remove('favorited'); btn.setAttribute('aria-pressed','false'); btn.textContent = '♡'; }
+  });
+  updateFavCount();
+  renderFavList();
+}
+
+function toggleFavorite(id, btn){
+  const favs = getFavorites();
+  const idx = favs.indexOf(id);
+  const card = document.querySelector('.card[data-id="'+id+'"]');
+  if (idx === -1) {
+    favs.push(id);
+    btn.setAttribute('aria-pressed','true'); btn.textContent = '♥';
+    card.classList.add('favorited');
+  } else {
+    favs.splice(idx,1);
+    btn.setAttribute('aria-pressed','false'); btn.textContent = '♡';
+    card.classList.remove('favorited');
+  }
+  setFavorites(favs);
+  updateFavCount();
+  renderFavList();
+}
+
+function toggleFavPopup(){
+  const el = document.getElementById('favorites-popup');
+  if (el.style.display === 'block') el.style.display = 'none';
+  else { renderFavList(); el.style.display = 'block'; }
+}
+function closeFavPopup(){ document.getElementById('favorites-popup').style.display = 'none'; }
+
+function renderFavList(){
+  const ul = document.getElementById('fav-list'); ul.innerHTML = '';
+  const favs = getFavorites();
+  if (!favs.length) { ul.innerHTML = '<li class="fav-empty">Belum ada favorit</li>'; return; }
+  favs.forEach(id => {
+    const card = document.querySelector('.card[data-id="'+id+'"]');
+    if (!card) return;
+    const img = card.querySelector('img').src;
+    const title = card.querySelector('h3').textContent;
+    const li = document.createElement('li'); li.className = 'fav-item';
+    li.innerHTML = `<img src="${img}" alt="${title}"><div class="meta"><strong>${escapeHtml(title)}</strong><small>ID: ${id}</small></div><div style=\"margin-left:auto\"><button class=\"btn\" onclick=\"removeFavFromPopup('${id}')\">Hapus</button></div>`;
+    ul.appendChild(li);
+  });
+}
+function removeFavFromPopup(id){
+  const favs = getFavorites().filter(x=>x!==id);
+  setFavorites(favs); markFavoritesOnLoad(); renderFavList(); updateFavCount();
+}
+
+function loadFeedbacks(){ try { return JSON.parse(localStorage.getItem('feedbacks')||'[]'); } catch(e){ return []; } }
+function saveFeedbacks(arr){ localStorage.setItem('feedbacks', JSON.stringify(arr)); }
+function renderFeedbackList(){
+  const list = document.getElementById('feedback-list'); list.innerHTML = '';
+  const arr = loadFeedbacks().slice().reverse();
+  if (!arr.length) { list.innerHTML = '<div class="fav-empty">Belum ada masukan</div>'; return; }
+  arr.forEach(fb => {
+    const div = document.createElement('div'); div.className='feedback-card';
+    const left = document.createElement('div');
+    left.innerHTML = `<div style=\"font-weight:700\">${escapeHtml(fb.name||'Anonim')}</div><div class=\"feedback-meta\">${new Date(fb.t).toLocaleString()}</div><div style=\"margin-top:6px\">${escapeHtml(fb.msg)}</div><div class=\"feedback-meta\">${fb.place?('Wisata: '+escapeHtml(fb.place)) : ''}</div>`;
+    const right = document.createElement('div'); right.className='feedback-actions'; right.innerHTML = `<button onclick=\"deleteFeedback(${fb.t})\">Hapus</button>`;
+    div.appendChild(left); div.appendChild(right);
+    list.appendChild(div);
+  });
+}
+function addFeedback(e){ e.preventDefault(); const name=document.getElementById('fb-name').value.trim(); const place=document.getElementById('fb-place').value.trim(); const msg=document.getElementById('fb-message').value.trim(); if(!msg) return; const arr=loadFeedbacks(); arr.push({t:Date.now(), name, place, msg}); saveFeedbacks(arr); document.getElementById('fb-message').value=''; document.getElementById('fb-name').value=''; document.getElementById('fb-place').value=''; renderFeedbackList(); scrollToFeedback(); }
+function deleteFeedback(ts){ let arr=loadFeedbacks(); arr = arr.filter(x=> x.t !== ts); saveFeedbacks(arr); renderFeedbackList(); }
+function clearFeedbackForm(){ document.getElementById('fb-message').value=''; document.getElementById('fb-name').value=''; document.getElementById('fb-place').value=''; }
+
+function escapeHtml(text){ return String(text||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function scrollToFeedback(){ document.getElementById('feedback-section').scrollIntoView({behavior:'smooth'}); }
+
+(function(){
+  const dropdown = document.getElementById('kategoriDropdown');
+  const toggle = document.getElementById('dropdownToggle');
+  const menu = dropdown.querySelector('.dropdown-menu');
+
+  toggle.addEventListener('click', function(e){ e.stopPropagation(); const isOpen = dropdown.classList.toggle('open'); toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); });
+  menu.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', function(){ if (dropdown.classList.contains('open')) { dropdown.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeAllOverlays(); } });
+  toggle.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle.click(); } });
+
+  document.addEventListener('DOMContentLoaded', function(){ markFavoritesOnLoad(); renderFeedbackList(); });
+})();
+</script>
+</body>
+</html>
